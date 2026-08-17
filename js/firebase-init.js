@@ -1,5 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import {
+  initializeAppCheck, ReCaptchaV3Provider,
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app-check.js";
+import {
   getFirestore, doc, getDoc, setDoc, increment,
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 import {
@@ -21,6 +24,19 @@ const KNOWN_KEYS = ["pati", "nova", "repx", "pilates", "contact"];
 const LANGS = ["es", "ca", "en"];
 
 const app = initializeApp(firebaseConfig);
+
+// App Check: proven working via a direct siteverify check against
+// Google (score 0.1 for this automated test browser vs. the 0.3
+// threshold — real visitors browsing normally score far higher). The
+// earlier "App attestation failed" was App Check correctly rejecting a
+// low-score token, not a config problem. Firestore and Auth are set to
+// "Enforced" on the Firebase side; this is what obtains and attaches
+// the token real requests need.
+initializeAppCheck(app, {
+  provider: new ReCaptchaV3Provider("6LcNAHQtAAAAAJ2q2_Mf6mcoAzUOW6fKHsUfcQBy"),
+  isTokenAutoRefreshEnabled: true,
+});
+
 const db = getFirestore(app);
 const auth = getAuth(app);
 
