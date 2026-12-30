@@ -56,6 +56,7 @@ const I18N = {
     "contact.title": "¿Tienes un proyecto en mente?",
     "contact.sub": "Escríbeme y agendamos una llamada para hablar con calma.",
     "contact.cta": "Contáctame",
+    "contact.brief": "Pide una propuesta gratis",
 
     "email.subject": "🚀 Quiero contratarte para un proyecto",
     "email.body": "¡Hola Carles! 👋\n\nHe visto tu portafolio y me ha encantado tu trabajo.\nQuiero hablar contigo sobre un proyecto.\n\n───────────────────\n\n📌 Tipo de proyecto:\n\n\n💡 Breve descripción de lo que necesito:\n\n\n📅 Plazo estimado:\n\n\n───────────────────\n\n📞 Este mensaje es para agendar una llamada y comentar\n   los detalles con más calma. Indícame tu disponibilidad\n   y te confirmo el mejor horario.\n\n¡Espero tu respuesta! 😊"
@@ -117,6 +118,7 @@ const I18N = {
     "contact.title": "Tens un projecte al cap?",
     "contact.sub": "Escriu-me i agendem una trucada per parlar-ne amb calma.",
     "contact.cta": "Contacta'm",
+    "contact.brief": "Demana una proposta gratis",
 
     "email.subject": "🚀 Vull contractar-te per a un projecte",
     "email.body": "Hola Carles! 👋\n\nHe vist el teu portafoli i m'ha encantat la teva feina.\nVull parlar amb tu sobre un projecte.\n\n───────────────────\n\n📌 Tipus de projecte:\n\n\n💡 Breu descripció del que necessito:\n\n\n📅 Termini estimat:\n\n\n───────────────────\n\n📞 Aquest missatge és per agendar una trucada i comentar\n   els detalls amb més calma. Indica'm la teva disponibilitat\n   i et confirmo el millor horari.\n\nEspero la teva resposta! 😊"
@@ -178,6 +180,7 @@ const I18N = {
     "contact.title": "Got a project in mind?",
     "contact.sub": "Write to me and let's schedule a call to talk it through.",
     "contact.cta": "Contact me",
+    "contact.brief": "Request a free proposal",
 
     "email.subject": "🚀 I want to hire you for a project",
     "email.body": "Hi Carles! 👋\n\nI saw your portfolio and loved your work.\nI'd like to talk to you about a project.\n\n───────────────────\n\n📌 Project type:\n\n\n💡 Brief description of what I need:\n\n\n📅 Estimated timeline:\n\n\n───────────────────\n\n📞 This message is to schedule a call to go over\n   the details in more depth. Let me know your\n   availability and I'll confirm the best time.\n\nLooking forward to hearing from you! 😊"

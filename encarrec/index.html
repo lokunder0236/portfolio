@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demana una proposta de web · Carles Badia</title>
+<meta name="description" content="Explica com és el teu negoci en dos minuts i rep una proposta de web feta per a tu, sense compromís.">
+<link rel="icon" href="../assets/favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2E8DA;--raised:#FBF7EF;--ink:#4A3728;--soft:#6b5442;--main:#425B41;--line:#a08a70}
+*{box-sizing:border-box;margin:0}body{font:400 17px/1.6 "Manrope",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:720px;margin:auto;padding:56px 24px 80px}h1,legend{font-family:"Fraunces",Georgia,serif;font-weight:600}
+h1{font-size:clamp(38px,7vw,60px);line-height:1.05;letter-spacing:-.02em;margin-bottom:18px;text-wrap:balance}
+.intro{font-size:19px;color:var(--soft);margin-bottom:40px}fieldset{border:0;padding:28px 0;border-top:1px solid #cdbb9f;min-width:0}legend{font-size:25px;float:left;width:100%;margin-bottom:14px}legend+*{clear:both}
+label{display:block;font-weight:600;margin:16px 0 6px}small{font-weight:400;color:var(--soft)}
+input:not([type=checkbox]),select,textarea{width:100%;font:inherit;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:12px 14px}textarea{min-height:96px;resize:vertical}
+.ops label{display:flex;gap:12px;align-items:center;font-weight:400;margin:10px 0}.ops input,.ok input{width:20px;height:20px;accent-color:var(--main);flex:none}
+.ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:8px 0 24px}:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+button{font:700 17px "Manrope",Arial,sans-serif;border-radius:99px;padding:15px 30px;border:2px solid var(--main);background:var(--main);color:#fff;cursor:pointer}button.alt{background:none;color:var(--main)}button:hover{filter:brightness(1.12)}
+#fi{margin-top:28px;background:var(--raised);border-radius:14px;padding:24px}#fi pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;margin:14px 0 18px}
+</style></head><body><main><p style="margin-bottom:28px"><a href="../index.html" style="color:var(--main);font-weight:600">Carles Badia</a></p>
+<h1>Explica’m el teu negoci i et preparo una web.</h1>
+<p class="intro">Són dos minuts. Amb les teves respostes preparo una proposta que ja podràs obrir i provar al mòbil. Sense cost ni compromís.</p>
+<form id="f">
+<fieldset><legend>El negoci</legend>
+<label for="negoci">Nom del negoci</label><input id="negoci" name="Negoci" required autocomplete="organization">
+<label for="que">Què feu i a quin poble?</label><input id="que" name="Què fan i on" required>
+<label for="web">Web o Instagram actual <small>(si en teniu)</small></label><input id="web" name="Web actual"></fieldset>
+<fieldset><legend>La web</legend>
+<label for="obj">Què és el més important que hauria d’aconseguir?</label><select id="obj" name="Objectiu"><option>Que em truquin o m’escriguin</option><option>Que reservin hora o taula</option><option>Que vegin els meus treballs o productes</option><option>Vendre en línia</option></select>
+<div class="ops" role="group" aria-label="Extres"><label><input type="checkbox" name="Extres" value="Reserves en línia">Reserves en línia</label><label><input type="checkbox" name="Extres" value="Assistent de WhatsApp">Assistent que respon el WhatsApp</label><label><input type="checkbox" name="Extres" value="Vídeos curts">Vídeos curts per a xarxes</label><label><input type="checkbox" name="Extres" value="Manteniment">Manteniment cada mes</label></div>
+<label for="estil">Com t’agradaria que fos? <small>(colors, una web que t’agradi…)</small></label><textarea id="estil" name="Estil"></textarea>
+<label for="serv">Serveis, horari i adreça que hi han de sortir</label><textarea id="serv" name="Dades per a la web" required></textarea></fieldset>
+<fieldset><legend>Com et contesto?</legend>
+<label for="nom">El teu nom</label><input id="nom" name="Nom" required autocomplete="name">
+<label for="mail">El teu correu</label><input id="mail" name="Correu" type="email" required autocomplete="email"></fieldset>
+<label class="ok"><input type="checkbox" required><span>Vull rebre per correu la proposta de web i les respostes sobre aquest encàrrec.</span></label>
+<p style="font-size:15px;color:var(--soft);margin-bottom:20px">Només faré servir aquestes dades per preparar la proposta i contestar-te. Si vols que les esborri, escriu-me.</p>
+<button>Prepara la sol·licitud</button></form>
+<div id="fi" hidden tabindex="-1"><strong>Ja només falta enviar-la.</strong> Obre el correu i prem «Envia». Si no s’obre, copia el text i envia’l a carlesbadiaz@gmail.com.<pre id="txt"></pre><button id="obre">Obre el correu</button> <button class="alt" id="copia">Copia el text</button></div>
+</main><script>
+const f=document.getElementById('f'),fi=document.getElementById('fi'),t=document.getElementById('txt');
+f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),k=[...new Set(d.keys())];
+t.textContent=k.map(x=>x+': '+(d.getAll(x).join(', ').trim()||'-')).join('\n')+'\nAccepto rebre la proposta per correu: sí';fi.hidden=false;fi.focus();fi.scrollIntoView({block:'center'})});
+document.getElementById('obre').addEventListener('click',()=>{location.href='mailto:carlesbadiaz@gmail.com?subject='+encodeURIComponent('[Encàrrec web] '+f.elements.negoci.value)+'&body='+encodeURIComponent(t.textContent)});
+document.getElementById('copia').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(t.textContent);e.target.textContent='Copiat'}catch{getSelection().selectAllChildren(t)}});
+</script></body></html>
