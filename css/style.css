@@ -657,3 +657,10 @@ main > section {
 .analytics-name { font-weight: 700; }
 .analytics-total { font-family: var(--font-serif); font-size: 1.4rem; color: var(--accent); }
 .analytics-breakdown { display: flex; gap: 1rem; margin-top: 0.35rem; font-size: 0.8rem; color: rgba(242, 232, 218, 0.65); }
+
+/* Mòbil: l'etiqueta «Proyecto demo» no queda sota el botó de tancar */
+@media (max-width: 520px) {
+  .project-modal-header { flex-wrap: wrap; }
+  .project-modal-header .project-heading { flex: 1 1 0; min-width: 0; }
+  .project-modal-header .project-demo-badge { margin-left: 0; }
+}
